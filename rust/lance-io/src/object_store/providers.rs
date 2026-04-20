@@ -24,6 +24,8 @@ pub mod aws;
 pub mod azure;
 #[cfg(feature = "gcp")]
 pub mod gcp;
+#[cfg(feature = "hdfs")]
+pub mod hdfs;
 #[cfg(feature = "huggingface")]
 pub mod huggingface;
 pub mod local;
@@ -316,6 +318,12 @@ impl Default for ObjectStoreRegistry {
         providers.insert("oss".into(), Arc::new(oss::OssStoreProvider));
         #[cfg(feature = "tencent")]
         providers.insert("cos".into(), Arc::new(tencent::TencentStoreProvider));
+        #[cfg(feature = "hdfs")]
+        {
+            let hdfs = Arc::new(hdfs::HdfsStoreProvider);
+            providers.insert("hdfs".into(), hdfs.clone());
+            providers.insert("tbdsfs".into(), hdfs);
+        }
         #[cfg(feature = "huggingface")]
         providers.insert("hf".into(), Arc::new(huggingface::HuggingfaceStoreProvider));
         Self {
